@@ -1,0 +1,133 @@
+document.addEventListener("DOMContentLoaded", async () => {
+	const main = document.querySelector("main");
+	const searchBar = document.getElementById("search-bar");
+	const loginBtn = document.getElementById("login-btn");
+	const loginOverlay = document.getElementById("overlay");
+	const cardTemplate = document.querySelector("#channel-card-template");
+	const liveCountBadge = document.querySelector(".live-count");
+
+	chrome.runtime.onMessage.addListener((msg) => {
+		if (msg.type === "AUTH_EXPIRED") location.reload();
+	});
+
+	let {token, followed = [], live = [], boxArts = {}, profileImages = {}, newStreams = [], favorites: favArray = []} =
+		await chrome.runtime.sendMessage({type: "GET_DATA"});
+
+	if (!token) {
+		loginBtn.addEventListener("click", async () => {
+			loginBtn.classList.add("loading");
+			const res = await chrome.runtime.sendMessage({type: "LOGIN"});
+			if (res.ok) location.reload();
+		});
+		return;
+	} else {
+		loginOverlay.classList.add("hidden");
+	}
+
+	liveCountBadge.innerText = `${live.length} live${live.length > 1 ? "s" : ""}`;
+
+	const liveIds = new Set(live.map((s) => s.user_id));
+	const liveMap = Object.fromEntries(live.map((s) => [s.user_id, s]));
+	const newStreamsIds = new Set(newStreams);
+	const favorites = new Set(favArray);
+
+	chrome.runtime.sendMessage({type: "CLEAR_NEW_STREAMS"});
+
+	function renderCards(list) {
+		main.innerHTML = "";
+
+		list.forEach((channel) => {
+			const isLive = liveIds.has(channel.broadcaster_id);
+			const stream = liveMap[channel.broadcaster_id];
+			const isFav = favorites.has(channel.broadcaster_id);
+			const isNew = newStreamsIds.has(channel.broadcaster_id);
+
+			const clone = cardTemplate.content.cloneNode(true);
+			const card = clone.querySelector(".channel-card");
+
+			card.href = `https://twitch.tv/${channel.broadcaster_login}`;
+			card.classList.toggle("live", isLive);
+			card.classList.toggle("new", isNew);
+			card.classList.toggle("fav", isFav);
+			card.title = channel.broadcaster_name + (stream ? ` - ${stream.title}` : "");
+
+			const pp = card.querySelector(".channel-profile-picture");
+			pp.alt = channel.broadcaster_name;
+			pp.src = profileImages[channel.broadcaster_id] || "";
+
+			if (isLive && stream.game_id) {
+				const overlay = card.querySelector(".category-overlay");
+				overlay.alt = stream.game_name;
+				overlay.src = (boxArts[stream.game_id] || "")
+					.replace("{width}", "51")
+					.replace("{height}", "68");
+			}
+
+			// Badge NEW
+			if (isNew) {
+				const badge = document.createElement("span");
+				badge.className = "badge-new";
+				badge.textContent = "NEW";
+				card.appendChild(badge);
+			}
+
+			// Badge favoris
+			const star = card.querySelector(".badge-fav");
+			star.addEventListener("click", (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				if (favorites.has(channel.broadcaster_id)) {
+					favorites.delete(channel.broadcaster_id);
+				} else {
+					favorites.add(channel.broadcaster_id);
+				}
+				chrome.runtime.sendMessage({type: "SET_FAVORITES", favorites: [...favorites]});
+				renderCards(getSorted());
+			});
+
+			main.appendChild(card);
+		});
+	}
+
+	function getSorted(list = followed) {
+		return [...list].sort((a, b) => {
+			const favA = favorites.has(a.broadcaster_id);
+			const favB = favorites.has(b.broadcaster_id);
+			const streamA = liveMap[a.broadcaster_id];
+			const streamB = liveMap[b.broadcaster_id];
+			const liveA = liveIds.has(a.broadcaster_id);
+			const liveB = liveIds.has(b.broadcaster_id);
+
+			// Favoris live en premier
+			if (favA && liveA && !(favB && liveB)) return -1;
+			if (favB && liveB && !(favA && liveA)) return 1;
+
+			// Puis live non favoris
+			if (liveA && !liveB) return -1;
+			if (liveB && !liveA) return 1;
+
+			// Puis favoris non live
+			if (favA && !favB) return -1;
+			if (favB && !favA) return 1;
+
+			// Enfin tri par viewers
+			const viewersA = streamA?.viewer_count ?? -1;
+			const viewersB = streamB?.viewer_count ?? -1;
+			return viewersB - viewersA;
+		});
+	}
+	
+	function getFilteredAndSorted(list = followed) {
+		const q = searchBar.value.toLowerCase();
+		return getSorted(list).filter((c) => 
+			c.broadcaster_name.toLowerCase().includes(q) ||
+			liveMap[c.broadcaster_id] != null &&
+			(liveMap[c.broadcaster_id].title.toLowerCase().includes(q) || liveMap[c.broadcaster_id].game_name.toLowerCase().includes(q)))
+	}
+
+	renderCards(getFilteredAndSorted());
+
+	searchBar.addEventListener("input", () => {
+		renderCards(getFilteredAndSorted())
+	});
+});

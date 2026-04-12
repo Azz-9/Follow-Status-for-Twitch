@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="popup.css">
+	<script src="popup.js"></script>
+	<title>Twitch popup</title>
+</head>
+<body>
+<header>
+	<h1>Followed channels</h1>
+	<label for="search-bar">
+		<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px">
+			<path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/>
+		</svg>
+		<input type="search" id="search-bar" placeholder="Filter channel, games, title...">
+	</label>
+	<span class="live-count-badge">
+		<span class="live-pulse-dot"></span>
+		<span class="live-count"></span>
+	</span>
+</header>
+<template id="channel-card-template">
+	<a href="" class="channel-card" target="_blank">
+		<img src="" alt="" class="channel-profile-picture">
+		<img src="" alt="" class="category-overlay">
+		<button class="badge-fav">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+				<path d="M480-269 314-169l45-189-149-129 196-17 74-179 74 179 196 17-149 129 45 189-166-100Z"/>
+			</svg>
+		</button>
+	</a>
+</template>
+<main>
+</main>
+<footer>
+	<a href="https://www.twitch.tv" class="btn-overlay" target="_blank">
+		Go to Twitch
+	</a>
+</footer>
+<div id="overlay">
+	<button id="login-btn">
+		<div>
+			<span>Se connecter avec Twitch</span>
+			<svg width="32px" height="32px" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" >
+				<circle cx="11" cy="24" r="5"/>
+				<circle cx="24" cy="24" r="5"/>
+				<circle cx="37" cy="24" r="5"/>
+			</svg>
+		</div>
+	</button>
+</div>
+</body>
+</html>
