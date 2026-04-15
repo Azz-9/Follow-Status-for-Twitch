@@ -4,7 +4,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 	const loginBtn = document.getElementById("login-btn");
 	const loginOverlay = document.getElementById("overlay");
 	const cardTemplate = document.querySelector("#channel-card-template");
-	const liveCountBadge = document.querySelector(".live-count");
+	const liveCountBadge = document.querySelector(".live-count-badge");
+	const liveCountSpan = liveCountBadge.querySelector(".live-count");
 
 	chrome.runtime.onMessage.addListener((msg) => {
 		if (msg.type === "AUTH_EXPIRED") location.reload();
@@ -24,12 +25,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 		loginOverlay.classList.add("hidden");
 	}
 
-	liveCountBadge.innerText = `${live.length} live${live.length > 1 ? "s" : ""}`;
-
 	const liveIds = new Set(live.map((s) => s.user_id));
 	const liveMap = Object.fromEntries(live.map((s) => [s.user_id, s]));
 	const newStreamsIds = new Set(newStreams);
 	const favorites = new Set(favArray);
+
+	if (newStreamsIds.size === 0) {
+		liveCountSpan.innerText = `${live.length} live${live.length > 1 ? "s" : ""}`;
+		liveCountBadge.classList.remove("new");
+	} else {
+		liveCountSpan.innerText = `${newStreamsIds.size} new`;
+		liveCountBadge.classList.add("new");
+	}
 
 	chrome.runtime.sendMessage({type: "CLEAR_NEW_STREAMS"});
 

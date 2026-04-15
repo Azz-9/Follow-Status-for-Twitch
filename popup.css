@@ -7,6 +7,9 @@
 
 	--accent-bg-color: #a970ff;
 	--accent-bg-hover-color: #764aba;
+	
+	--new-color-hover: #ff6905;
+	--new-color: #f1823c;
 
 	--font-family: "Roobert", "Tajawal", "Inter", "Helvetica Neue", Helvetica, Arial;
 }
@@ -90,6 +93,16 @@ header label input {
 	position: absolute;
 	top: 10px;
 	right: 10px;
+}
+
+.live-count-badge.new {
+	background-color: rgba(from var(--new-color-hover) r g b / 0.15);
+	border-color: rgba(from var(--new-color-hover) r g b / 0.4);
+	color: var(--new-color);
+}
+
+.live-count-badge.new .live-pulse-dot {
+	background-color: var(--new-color);
 }
 
 .live-pulse-dot {
