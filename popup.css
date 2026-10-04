@@ -153,13 +153,16 @@ main {
 
 	opacity: 1;
 	scale: 1;
-	transition: opacity 500ms, scale 500ms;
-	transition-delay: calc(sibling-index() * 15ms);
 
 	@starting-style {
 		opacity: 0;
 		scale: 0.95;
 	}
+}
+
+main.animated .channel-card {
+	transition: opacity 500ms, scale 500ms;
+	transition-delay: calc(sibling-index() * 15ms);
 }
 
 .channel-card:not(.live) .channel-profile-picture,

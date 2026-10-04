@@ -94,6 +94,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 			main.appendChild(card);
 		});
+
+		// animation play only once
+		requestAnimationFrame(() => {
+			main.classList.remove("animated");
+		});
 	}
 
 	function getSorted(list = followed) {
