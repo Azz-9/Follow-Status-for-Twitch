@@ -161,8 +161,8 @@ main {
 }
 
 main.animated .channel-card {
-	transition: opacity 500ms, scale 500ms;
-	transition-delay: calc(sibling-index() * 15ms);
+	--appear-delay: calc(sibling-index() * 15ms);
+	transition: 0.2s ease box-shadow, opacity 500ms var(--appear-delay), scale 500ms var(--appear-delay);
 }
 
 .channel-card:not(.live) .channel-profile-picture,
@@ -172,7 +172,6 @@ main.animated .channel-card {
 
 .channel-card.new {
 	box-shadow: 0 0 5px var(--accent-bg-hover-color);
-	transition: 0.2s ease box-shadow;
 }
 
 .channel-card.new:hover {
