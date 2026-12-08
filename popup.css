@@ -261,9 +261,27 @@ main.animated .channel-card {
 footer {
 	padding: 10px 13px;
 	flex-shrink: 0;
+	display: flex;
+	gap: 8px;
+}
+
+#logout-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding-inline: 10px;
+	border-radius: 5px;
+	background-color: var(--secondary-bg-color);
+	fill: var(--text-color);
+	transition: 0.2s ease background-color;
+}
+
+#logout-btn:hover {
+	background-color: var(--accent-bg-hover-color);
 }
 
 .btn-overlay {
+	flex: 1;
 	position: static;
 	display: flex;
 	align-items: center;

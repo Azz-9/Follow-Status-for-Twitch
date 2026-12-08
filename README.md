@@ -57,6 +57,7 @@ Once signed in:
 - Click a card to open the channel on Twitch
 - Hover a card and click the **star** to add/remove from favorites
 - Use the search bar to filter channels
+- Click the log out button (bottom right) to sign out and revoke the token; favorites are kept
 
 ## Project structure
 
@@ -90,4 +91,3 @@ extension/
 | `storage` | Cache data locally (follows, streams, favorites, token) |
 | `alarms` | Auto-refresh every 2 minutes |
 | `https://api.twitch.tv/*` | Twitch Helix API calls |
-| `https://id.twitch.tv/*` | Twitch OAuth authentication |

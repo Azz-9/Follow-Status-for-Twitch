@@ -11,8 +11,7 @@
 	],
 
 	"host_permissions": [
-		"https://api.twitch.tv/*",
-		"https://id.twitch.tv/*"
+		"https://api.twitch.tv/*"
 	],
 
 	"background": {

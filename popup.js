@@ -17,26 +17,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 	if (!token) {
 		loginBtn.addEventListener("click", async () => {
 			loginBtn.classList.add("loading");
+			loginBtn.disabled = true;
 			const res = await chrome.runtime.sendMessage({type: "LOGIN"});
-			if (res.ok) location.reload();
+			if (res?.ok) {
+				location.reload();
+			} else {
+				loginBtn.classList.remove("loading");
+				loginBtn.disabled = false;
+			}
 		});
 		return;
 	} else {
 		loginOverlay.classList.add("hidden");
 	}
 
-	const liveIds = new Set(live.map((s) => s.user_id));
-	const liveMap = Object.fromEntries(live.map((s) => [s.user_id, s]));
+	document.getElementById("logout-btn").addEventListener("click", async () => {
+		await chrome.runtime.sendMessage({type: "LOGOUT"});
+		location.reload();
+	});
+
+	let liveIds, liveMap;
+
+	function indexLive() {
+		liveIds = new Set(live.map((s) => s.user_id));
+		liveMap = Object.fromEntries(live.map((s) => [s.user_id, s]));
+	}
+
 	const newStreamsIds = new Set(newStreams);
 	const favorites = new Set(favArray);
 
-	if (newStreamsIds.size === 0) {
-		liveCountSpan.innerText = `${live.length} live${live.length > 1 ? "s" : ""}`;
-		liveCountBadge.classList.remove("new");
-	} else {
-		liveCountSpan.innerText = `${newStreamsIds.size} new`;
-		liveCountBadge.classList.add("new");
+	function renderLiveCount() {
+		liveCountBadge.classList.toggle("new", newStreamsIds.size > 0);
+		liveCountSpan.innerText = newStreamsIds.size > 0
+			? `${newStreamsIds.size} new`
+			: `${live.length} live${live.length > 1 ? "s" : ""}`;
 	}
+
+	indexLive();
+	renderLiveCount();
 
 	chrome.runtime.sendMessage({type: "CLEAR_NEW_STREAMS"});
 
@@ -89,7 +107,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 					favorites.add(channel.broadcaster_id);
 				}
 				chrome.runtime.sendMessage({type: "SET_FAVORITES", favorites: [...favorites]});
-				renderCards(getSorted());
+				renderCards(getFilteredAndSorted());
 			});
 
 			main.appendChild(card);
@@ -142,4 +160,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 	searchBar.addEventListener("input", () => {
 		renderCards(getFilteredAndSorted())
 	});
+
+	// Afficher le cache tout de suite, puis le mettre à jour avec des données fraîches
+	await chrome.runtime.sendMessage({type: "REFRESH"});
+	const data = await chrome.runtime.sendMessage({type: "GET_DATA"});
+	if (!data.token) return;
+
+	({followed = [], live = [], boxArts = {}, profileImages = {}} = data);
+	data.newStreams?.forEach((id) => newStreamsIds.add(id));
+	chrome.runtime.sendMessage({type: "CLEAR_NEW_STREAMS"});
+
+	indexLive();
+	renderLiveCount();
+	renderCards(getFilteredAndSorted());
 });
