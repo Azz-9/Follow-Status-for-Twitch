@@ -1,4 +1,4 @@
-# Twitch Follow Status
+# Follow Status for Twitch
 
 A Chrome extension that shows in real time which streamers you follow on Twitch are currently live, right from your toolbar.
 
