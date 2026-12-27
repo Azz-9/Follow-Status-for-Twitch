@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 		liveCountBadge.classList.toggle("new", newStreamsIds.size > 0);
 		liveCountSpan.innerText = newStreamsIds.size > 0
 			? `${newStreamsIds.size} new`
-			: `${live.length} live${live.length > 1 ? "s" : ""}`;
+			: `${live.length} live`;
 	}
 
 	indexLive();
