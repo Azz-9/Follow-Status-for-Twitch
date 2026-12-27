@@ -143,6 +143,14 @@ main {
 	align-content: start;
 }
 
+.empty-message {
+	grid-column: 1 / -1;
+	padding: 40px 10px;
+	text-align: center;
+	font-size: 14px;
+	color: var(--secondary-text-color);
+}
+
 /* channel card */
 
 .channel-card {

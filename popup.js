@@ -11,8 +11,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 		if (msg.type === "AUTH_EXPIRED") location.reload();
 	});
 
-	let {token, followed = [], live = [], boxArts = {}, profileImages = {}, newStreams = [], favorites: favArray = []} =
-		await chrome.runtime.sendMessage({type: "GET_DATA"});
+	const cache = await chrome.runtime.sendMessage({type: "GET_DATA"});
+	let {token, followed = [], live = [], boxArts = {}, profileImages = {}, newStreams = [], favorites: favArray = []} = cache;
+	// Distinguer "aucun follow" de "follows pas encore récupérés"
+	let followedLoaded = cache.followed !== undefined;
 
 	if (!token) {
 		loginBtn.addEventListener("click", async () => {
@@ -63,6 +65,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 	function renderCards(list) {
 		main.innerHTML = "";
+
+		if (list.length === 0 && followedLoaded) {
+			const message = document.createElement("p");
+			message.className = "empty-message";
+			message.textContent = followed.length === 0
+				? "You don't follow any channels yet"
+				: "No results";
+			main.appendChild(message);
+		}
 
 		list.forEach((channel) => {
 			const isLive = liveIds.has(channel.broadcaster_id);
@@ -170,6 +181,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 	if (!data.token) return;
 
 	({followed = [], live = [], boxArts = {}, profileImages = {}} = data);
+	followedLoaded = data.followed !== undefined;
 	data.newStreams?.forEach((id) => newStreamsIds.add(id));
 	chrome.runtime.sendMessage({type: "CLEAR_NEW_STREAMS"});
 
