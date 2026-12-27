@@ -1,4 +1,4 @@
-// Renders the extension icons and the store screenshots with headless Chrome.
+// Renders the extension icons, the store promo tile and the store screenshots with headless Chrome.
 // Usage: node store/render.mjs   (set CHROME to use another Chrome binary)
 import {spawn} from "node:child_process";
 import {mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
@@ -74,6 +74,8 @@ try {
 	}
 	await send("Emulation.setDefaultBackgroundColorOverride");
 	await send("Emulation.setScrollbarsHidden", {hidden: false});
+
+	await shoot(asset("promo.html"), 440, 280, asset("promo-440x280.png"));
 
 	// Screenshots: the real popup, with demo data served by a fake `chrome` API
 	await send("Page.addScriptToEvaluateOnNewDocument", {source: await readFile(asset("demo-data.js"), "utf8")});

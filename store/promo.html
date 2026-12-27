@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- Small promo tile of the store, 440x280. Rendered by render.mjs. -->
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Promo tile</title>
+	<style>
+		body {
+			margin: 0;
+			width: 440px;
+			height: 280px;
+			overflow: hidden;
+			position: relative;
+			background: #1d1038;
+			color: #fff;
+			font-family: "Poppins", "Segoe UI", sans-serif;
+		}
+
+		h1 {
+			position: absolute;
+			left: 32px;
+			top: 50%;
+			translate: 0 -50%;
+			margin: 0;
+			font-size: 38px;
+			line-height: 1.12;
+			font-weight: 700;
+			letter-spacing: -0.02em;
+		}
+
+		h1 small {
+			display: block;
+			margin-top: 10px;
+			font: 400 20px "Segoe UI", sans-serif;
+			letter-spacing: 0;
+			color: #d9cdf7;
+		}
+
+		img {
+			position: absolute;
+			right: 32px;
+			top: 42px;
+			width: 196px;
+		}
+
+		/* same color as setBadgeBackgroundColor in background.js */
+		span {
+			position: absolute;
+			right: 20px;
+			top: 184px;
+			padding: 0 15px;
+			border-radius: 16px;
+			background: #9147ff;
+			font: 600 42px/58px "Segoe UI", sans-serif;
+		}
+	</style>
+</head>
+<body>
+<h1>Follow<br>Status<small>for Twitch</small></h1>
+<img src="icon.svg" alt="">
+<span>10</span>
+</body>
+</html>
