@@ -90,4 +90,3 @@ extension/
 | `identity` | Twitch OAuth flow via `chrome.identity.launchWebAuthFlow` |
 | `storage` | Cache data locally (follows, streams, favorites, token) |
 | `alarms` | Auto-refresh every 2 minutes |
-| `https://api.twitch.tv/*` | Twitch Helix API calls |
