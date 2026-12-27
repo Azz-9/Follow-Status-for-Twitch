@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Store screenshot, 1280x800. The scene is picked with ?overview, ?favorites or ?search. Rendered by render.mjs. -->
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Store screenshot</title>
+	<style>
+		* {
+			margin: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			width: 1280px;
+			height: 800px;
+			overflow: hidden;
+			position: relative;
+			background: #1d1038;
+			color: #fff;
+			font-family: "Poppins", "Segoe UI", sans-serif;
+		}
+
+		/* the halo of the icon, behind the popup */
+		.halo {
+			position: absolute;
+			left: 625px;
+			top: 65px;
+			width: 670px;
+			height: 670px;
+			border-radius: 50%;
+			background: radial-gradient(closest-side, #a970ff00 39%, #a970ff);
+		}
+
+		.text {
+			position: absolute;
+			left: 88px;
+			top: 0;
+			width: 540px;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+
+		.text h1 {
+			font-size: 64px;
+			line-height: 1.1;
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			text-wrap: balance;
+		}
+
+		.text p {
+			margin-top: 24px;
+			font-family: "Segoe UI", sans-serif;
+			font-size: 26px;
+			line-height: 1.45;
+			color: #d9cdf7;
+			text-wrap: pretty;
+		}
+
+		.icon {
+			position: relative;
+			width: 96px;
+			height: 96px;
+			margin-bottom: 40px;
+		}
+
+		.icon img {
+			display: block;
+			width: 100%;
+		}
+
+		/* same colors as setBadgeBackgroundColor in background.js */
+		.icon span {
+			position: absolute;
+			right: -16px;
+			bottom: -10px;
+			min-width: 52px;
+			padding: 0 10px;
+			border-radius: 12px;
+			background: #9147ff;
+			font: 600 30px/42px "Segoe UI", sans-serif;
+			text-align: center;
+		}
+
+		.favorites .icon span {
+			background: #ff6905;
+		}
+
+		.popup {
+			position: absolute;
+			left: 720px;
+			top: 40px;
+			width: 480px;
+			height: 720px;
+			border-radius: 14px;
+			overflow: hidden;
+			box-shadow: 0 24px 60px #12063acc;
+		}
+
+		.popup iframe {
+			width: 400px;
+			height: 600px;
+			border: none;
+			zoom: 1.2;
+		}
+
+		/* mirrored layout */
+		.favorites .popup {
+			left: 80px;
+		}
+
+		.favorites .text {
+			left: 690px;
+		}
+
+		.favorites .halo {
+			left: -15px;
+		}
+	</style>
+</head>
+<body>
+<div class="halo"></div>
+<div class="text">
+	<div class="icon"><img src="icon.svg" alt=""><span></span></div>
+	<h1></h1>
+	<p></p>
+</div>
+<div class="popup"><iframe></iframe></div>
+<script>
+	const scenes = {
+		overview: [10, "See who’s live at a glance", "The channels you follow, live ones first, and a live count on the toolbar icon."],
+		favorites: [10, "Never miss your favorites", "Star a channel to pin it to the top. Streams that just started are marked NEW."],
+		search: [15, "Find a channel, game or title", "Start typing and the list filters as you go."],
+	};
+	const scene = location.search.slice(1);
+	const [liveCount, title, text] = scenes[scene];
+	document.body.className = scene;
+	document.querySelector(".icon span").textContent = liveCount;
+	document.querySelector("h1").textContent = title;
+	document.querySelector("p").textContent = text;
+	document.querySelector("iframe").src = `../popup.html#${scene}`;
+</script>
+</body>
+</html>

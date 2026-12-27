@@ -1,0 +1,15 @@
+<!-- Based on icons/icon-svg.psd, with a dark center so that it stays readable on light backgrounds -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+	<defs>
+		<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="64" cy="64" r="64">
+			<stop offset=".39" stop-color="#1d1038"/>
+			<stop offset="1" stop-color="#a970ff"/>
+		</radialGradient>
+		<clipPath id="disc"><circle cx="64" cy="64" r="63"/></clipPath>
+	</defs>
+	<g clip-path="url(#disc)">
+		<circle cx="64" cy="64" r="63" fill="url(#halo)"/>
+		<circle cx="64" cy="64" r="25" fill="#fff"/>
+		<ellipse cx="65" cy="135.5" rx="50" ry="40.5" fill="#fff"/>
+	</g>
+</svg>
