@@ -328,7 +328,7 @@ footer {
 	display: flex;
 	justify-content: center;
 	align-items: start;
-	padding-inline: 0.8rem;
+	padding-inline: 1.5rem;
 	height: 4rem;
 	background-color: var(--accent-bg-color);
 	font-size: 1.5rem;
