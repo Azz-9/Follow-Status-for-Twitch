@@ -29,6 +29,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 		return;
 	} else {
 		loginOverlay.classList.add("hidden");
+		// Tout est inerte par défaut dans le HTML, pour que rien ne soit accessible derrière l'écran de connexion
+		document.querySelectorAll("[inert]").forEach((el) => el.inert = false);
+		searchBar.focus();
 	}
 
 	document.getElementById("logout-btn").addEventListener("click", async () => {
