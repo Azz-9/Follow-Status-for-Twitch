@@ -20,32 +20,7 @@ A Chrome extension that shows in real time which streamers you follow on Twitch 
 
 ## Installation
 
-This extension is not published on the Chrome Web Store. To install it in developer mode:
-
-1. Clone or download this repository
-2. Open Chrome and go to `chrome://extensions`
-3. Enable **Developer mode** (toggle in the top right)
-4. Click **Load unpacked**
-5. Select the project folder
-
-## Configuration
-
-Before using the extension, you need to create a Twitch application and set your `CLIENT_ID`:
-
-1. Go to [dev.twitch.tv/console](https://dev.twitch.tv/console) and create a new application
-2. In the application settings, add the following redirect URL:
-   ```
-   https://<your-extension-id>.chromiumapp.org/
-   ```
-   Your extension ID is visible on `chrome://extensions`
-3. Copy the **Client ID** of your application
-4. Duplicate `config.example.js` and rename it to `config.js`
-5. Replace the placeholder with your actual Client ID:
-   ```js
-   const CONFIG = {
-       CLIENT_ID: "your_client_id_here"
-   }
-   ```
+Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/follow-status-for-twitch/ifipgajfjglmminbpjmimpgdgmilooaf).
 
 ## Usage
 
@@ -58,6 +33,26 @@ Once signed in:
 - Hover a card and click the **star** to add/remove from favorites
 - Use the search bar to filter channels
 - Click the log out button (bottom right) to sign out and revoke the token; favorites are kept
+
+## Development
+
+To run the extension from source, you need your own Twitch application:
+
+1. Clone or download this repository
+2. Duplicate `config.example.js` and rename it to `config.js`
+3. Open Chrome, go to `chrome://extensions` and enable **Developer mode** (toggle in the top right)
+4. Click **Load unpacked**, select the project folder, and note the extension ID
+5. Go to [dev.twitch.tv/console](https://dev.twitch.tv/console) and create a new application with this redirect URL:
+   ```
+   https://<your-extension-id>.chromiumapp.org/
+   ```
+6. Set your application's **Client ID** in `config.js`:
+   ```js
+   const CONFIG = {
+       CLIENT_ID: "your_client_id_here"
+   }
+   ```
+7. Reload the extension on `chrome://extensions`
 
 ## Project structure
 
